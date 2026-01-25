@@ -34,15 +34,18 @@ Disciplined and analytical creator focused on strategy, visual design, and struc
     <h3>Welcome</h3>
     <p>Answer a few questions for a personalized visit (optional).</p>
 
+    <label>Prefix</label>
+    <select id="visitorPrefix">
+      <option value="">Rather not say</option>
+      <option>Mr</option>
+      <option>Miss</option>
+      <option>Master</option>
+      <option>Prof</option>
+      <option>Dr</option>
+    </select>
+
     <label>Name</label>
     <input id="visitorName" placeholder="Your name" />
-
-    <label>Gender</label>
-    <select id="visitorGender">
-      <option value="">Rather not say</option>
-      <option>Male</option>
-      <option>Female</option>
-    </select>
 
     <label>Relation to me</label>
     <select id="visitorRelation">
@@ -59,22 +62,51 @@ Disciplined and analytical creator focused on strategy, visual design, and struc
   </div>
 </div>
 
+<div class="modal" id="greetingModal" style="display:none;">
+  <div class="modal-box" id="greetingText"></div>
+</div>
+
 <script>
-function applyWelcome() {
-  const name = document.getElementById("visitorName").value || "Visitor";
-  const relation = document.getElementById("visitorRelation").value || "Guest";
+function applyWelcome(){
+  const prefix = document.getElementById("visitorPrefix").value || "";
+  const name = document.getElementById("visitorName").value || "Guest";
+  const relation = document.getElementById("visitorRelation").value || "Visitor";
 
-  const message = `Welcome ${name} — ${relation} view active.`;
-  const tag = document.querySelector(".tagline");
-  tag.innerText = message;
+  localStorage.setItem("visitorName", name);
+  localStorage.setItem("visitorPrefix", prefix);
+  localStorage.setItem("visitorRelation", relation);
+  localStorage.setItem("welcomed", "true");
 
+  document.getElementById("welcomeModal").style.display = "none";
+
+  const messages = {
+    Friend: "It's great to have you here. Feel free to explore my work and world.",
+    Senior: "I appreciate your time and perspective. I hope this portfolio gives you a clear view of my capabilities.",
+    Junior: "I hope this inspires and guides you in your own journey.",
+    Recruiter: "This space is designed to give you a clear picture of my skills, mindset, and potential.",
+    Stranger: "I hope you enjoy exploring this portfolio and discovering who I am."
+  };
+
+  const text = `Welcome to my portfolio ${prefix} ${name}.<br><br>${messages[relation] || messages.Stranger}`;
+
+  document.getElementById("greetingText").innerHTML = text;
+  document.getElementById("greetingModal").style.display = "flex";
+
+  setTimeout(() => {
+    document.getElementById("greetingModal").style.display = "none";
+  }, 5000);
+}
+
+function skipWelcome(){
+  localStorage.setItem("welcomed","skipped");
   document.getElementById("welcomeModal").style.display = "none";
 }
 
-function skipWelcome() {
+if(localStorage.getItem("welcomed")){
   document.getElementById("welcomeModal").style.display = "none";
 }
 </script>
+
 
 </body>
 </html>
