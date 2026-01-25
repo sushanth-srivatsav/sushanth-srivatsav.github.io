@@ -81,5 +81,68 @@
 </div>
 
 </div>
+  <div class="modal" id="pageModal" style="display:none;">
+  <div class="modal-box" id="pageText"></div>
+</div>
+
+<script>
+const page = window.location.pathname.split("/").pop();
+const key = "seen_" + page;
+
+if(!localStorage.getItem(key) && localStorage.getItem("welcomed") === "true"){
+  const name = localStorage.getItem("visitorName") || "Guest";
+  const relation = localStorage.getItem("visitorRelation") || "Visitor";
+
+  const messages = {
+    skills: {
+      Recruiter: "Here you can see my professional strengths and core capabilities.",
+      Friend: "These are the skills that define how I think and work.",
+      Senior: "This section highlights my technical and strategic abilities.",
+      Junior: "Explore this to understand how I build my abilities.",
+      Stranger: "These are the skills that shape my professional identity."
+    },
+    experience: {
+      Recruiter: "This shows my real-world content and media experience.",
+      Friend: "This is where you’ll see what I’ve built and managed.",
+      Senior: "A summary of my applied work and leadership.",
+      Junior: "These are examples of what consistent effort can build.",
+      Stranger: "My hands-on experience is shown here."
+    },
+    books: {
+      Recruiter: "These books shape how I think strategically and psychologically.",
+      Friend: "These reads influence my mindset.",
+      Senior: "These books guide my discipline and thinking.",
+      Junior: "These are good starting points for personal growth.",
+      Stranger: "These books reveal my intellectual interests."
+    },
+    contact: {
+      Recruiter: "Use this to connect with me professionally.",
+      Friend: "You know how to reach me.",
+      Senior: "Feel free to contact me here.",
+      Junior: "You can reach out to me from here.",
+      Stranger: "This is how you can connect with me."
+    },
+    about: {
+      Recruiter: "This explains who I am beyond skills.",
+      Friend: "This is my personal side.",
+      Senior: "This reflects my mindset and discipline.",
+      Junior: "This shows how I approach life.",
+      Stranger: "This introduces who I am."
+    }
+  };
+
+  const pageKey = page.replace(".html","");
+
+  document.getElementById("pageText").innerText = messages[pageKey]?.[relation] || "Welcome.";
+  document.getElementById("pageModal").style.display = "flex";
+
+  setTimeout(()=>{
+    document.getElementById("pageModal").style.display="none";
+  }, 4000);
+
+  localStorage.setItem(key,"true");
+}
+</script>
+
 </body>
 </html>
